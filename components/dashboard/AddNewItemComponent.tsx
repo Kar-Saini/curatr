@@ -76,7 +76,8 @@ const AddNewItemComponent = ({
     }
   }
   return (
-    <div className="relative flex justify-end px-2 pt-2">
+    <div className="relative flex justify-between px-2">
+      <h2 className="text-pretty text-2xl font-semibold">All Items</h2>
       <Button
         variant="default"
         size="sm"

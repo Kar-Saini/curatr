@@ -1,13 +1,36 @@
 import { ItemType } from "@/lib/types";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import ItemCard from "./ItemCardComponent";
-import CalendarWithEvents from "./CalendarComponent";
+import AddNewItemComponent from "./AddNewItemComponent";
+import { getUserItems } from "@/app/actions/getUserItems";
 
-const ItemsDisplayComponent = ({ items }: { items: ItemType[] }) => {
+const ItemsDisplayComponent = () => {
+  const [items, setItems] = useState<ItemType[]>([]);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let isMounted = true;
+    (async () => {
+      try {
+        const fetchedItems = await getUserItems();
+        if (isMounted && fetchedItems) setItems(fetchedItems);
+      } catch (e) {
+        if (isMounted) setError("Failed to load items.");
+      }
+    })();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
   return (
-    <div className="col-start-1 col-end-9 row-start-1 row-end-5 flex h-full gap-4 rounded-md border px-2 py-4">
-      <section className=" flex h-full w-full flex-2 flex-col border-r-2 px-2 ">
-        <h2 className="text-pretty text-2xl font-semibold">All Items</h2>
+    <div className="col-start-1 col-end-9 row-start-1 row-end-7 flex h-full gap-2 rounded-md border px-2 py-4 flex-col">
+      <AddNewItemComponent
+        error={error}
+        setError={setError}
+        items={items}
+        setItems={setItems}
+      />
+      <section className=" flex h-full w-full flex-2 flex-col px-2 scrollable overflow-y-auto">
         <div className="scrollable overflow-y-auto">
           {items.length === 0 ? (
             <p className="mt-2 text-sm text-muted-foreground">
@@ -24,8 +47,6 @@ const ItemsDisplayComponent = ({ items }: { items: ItemType[] }) => {
           )}
         </div>
       </section>
-
-      <CalendarWithEvents />
     </div>
   );
 };

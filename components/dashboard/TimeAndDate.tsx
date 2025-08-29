@@ -28,7 +28,7 @@ const TimeAndDateCard = () => {
   });
 
   return (
-    <div className="col-start-8 col-end-13 row-start-6 row-end-7 border-2 rounded-2xl bg-white shadow-md flex flex-col justify-center items-center text-neutral-700">
+    <div className="col-start-9 col-end-13 row-start-6 row-end-7 border-2 rounded-2xl bg-white shadow-md flex flex-col justify-center items-center text-neutral-700">
       {time ? (
         <>
           <h1 className="text-3xl font-bold">{formattedTime}</h1>
